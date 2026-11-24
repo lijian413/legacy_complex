@@ -1,39 +1,38 @@
-#ifndef _MY_COMPLEX_H_
-#define _MY_COMPLEX_H_
+#ifndef MYCOMPLEX_H_
+#define MYCOMPLEX_H_
 #include <iostream>
-using namespace std;
 class Complex
 {
-    double Re;
-    double Im;
+    double re_;
+    double im_;
 
 public:
-    Complex(double aRe = 0, double aIm = 0);
-    Complex(const Complex&);
+    Complex(double a_re = 0, double a_im = 0);
+    Complex(const Complex& a_rval);
     ~Complex();
-    void Set(double aRe, double aIm = 0);
+    void set(double a_re, double a_im = 0);
     operator double();
     double abs();
-    friend istream& operator>>(istream&, Complex&);
-    friend ostream& operator<<(ostream&, Complex&);
-    Complex operator+(const Complex&);
-    Complex operator-(const Complex&);
-    Complex operator+(const double&);
-    friend Complex operator+(const double&, const Complex&);
-    Complex operator-(const double&);
-    friend Complex operator-(const double&, const Complex&);
-    Complex operator*(const Complex&);
-    Complex operator*(const double&);
-    friend Complex operator*(const double&, const Complex&);
-    Complex operator/(const double&);
-    Complex& operator+=(const Complex&);
-    Complex& operator-=(const Complex&);
-    Complex& operator*=(const Complex&);
-    Complex& operator+=(const double&);
-    Complex& operator-=(const double&);
-    Complex& operator*=(const double&);
-    Complex& operator/=(const double&);
-    Complex& operator=(const Complex&);
-    Complex& operator=(const double&);
+    friend std::istream& operator>>(std::istream& stream, Complex& a);
+    friend std::ostream& operator<<(std::ostream& stream, Complex& a);
+    Complex operator+(const Complex& a_rval);
+    Complex operator-(const Complex& a_rval);
+    Complex operator+(const double& a_val);
+    friend Complex operator+(const double& a_lval, const Complex& a_rval);
+    Complex operator-(const double& a_val);
+    friend Complex operator-(const double& a_lval, const Complex& a_rval);
+    Complex operator*(const Complex& a_rval);
+    Complex operator*(const double& a_val);
+    friend Complex operator*(const double& a_lval, const Complex& a_rval);
+    Complex operator/(const double& a_val);
+    Complex& operator+=(const Complex& a_rval);
+    Complex& operator-=(const Complex& a_rval);
+    Complex& operator*=(const Complex& a_rval);
+    Complex& operator+=(const double& a_val);
+    Complex& operator-=(const double& a_val);
+    Complex& operator*=(const double& a_val);
+    Complex& operator/=(const double& a_val);
+    Complex& operator=(const Complex& a_rval);
+    Complex& operator=(const double& a_val);
 };
 #endif

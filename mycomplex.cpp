@@ -3,28 +3,28 @@
 #include "mycomplex.h"
 using namespace std;
 
-Complex::Complex(double aRe, double aIm)
+Complex::Complex(double a_re, double a_im)
 {
-    Re = aRe;
-    Im = aIm;
+    re_ = a_re;
+    im_ = a_im;
 }
 
-Complex::Complex(const Complex& aRval)
+Complex::Complex(const Complex& a_rval)
 {
-    Re = aRval.Re;
-    Im = aRval.Im;
+    re_ = a_rval.re_;
+    im_ = a_rval.im_;
 }
 
 Complex::~Complex()
 {
-    Re = 0.0;
-    Im = 0.0;
+    re_ = 0.0;
+    im_ = 0.0;
 }
 
-void Complex::Set(double aRe, double aIm)
+void Complex::set(double a_re, double a_im)
 {
-    Re = aRe;
-    Im = aIm;
+    re_ = a_re;
+    im_ = a_im;
 }
 
 Complex::operator double()
@@ -34,164 +34,164 @@ Complex::operator double()
 
 double Complex::abs()
 {
-    return sqrt(Re * Re + Im * Im);
+    return sqrt(re_ * re_ + im_ * im_);
 }
 
-Complex Complex::operator+(const Complex& aRval)
-{
-    Complex Result;
-    Result.Re = Re + aRval.Re;
-    Result.Im = Im + aRval.Im;
-    return Result;
-}
-
-Complex Complex::operator-(const Complex& aRval)
-{
-    Complex Result;
-    Result.Re = Re - aRval.Re;
-    Result.Im = Im - aRval.Im;
-    return Result;
-}
-
-Complex Complex::operator+(const double& aval)
+Complex Complex::operator+(const Complex& a_rval)
 {
     Complex result;
-    result.Re = Re + aval;
-    result.Im = Im;
+    result.re_ = re_ + a_rval.re_;
+    result.im_ = im_ + a_rval.im_;
     return result;
 }
 
-Complex Complex::operator-(const double& aRval)
+Complex Complex::operator-(const Complex& a_rval)
 {
-    Complex Result(*this);
-    Result.Re = Re - aRval;
-    return Result;
+    Complex result;
+    result.re_ = re_ - a_rval.re_;
+    result.im_ = im_ - a_rval.im_;
+    return result;
 }
 
-Complex Complex::operator*(const Complex& aRval)
+Complex Complex::operator+(const double& a_val)
 {
-    Complex Result;
-    Result.Re = Re * aRval.Re - Im * aRval.Im;
-    Result.Im = Re * aRval.Im + Im * aRval.Re;
-    return Result;
+    Complex result;
+    result.re_ = re_ + a_val;
+    result.im_ = im_;
+    return result;
 }
 
-Complex Complex::operator*(const double& aRval)
+Complex Complex::operator-(const double& a_rval)
 {
-    Complex Result;
-    Result.Re = Re * aRval;
-    Result.Im = Im * aRval;
-    return Result;
+    Complex result(*this);
+    result.re_ = re_ - a_rval;
+    return result;
 }
 
-Complex Complex::operator/(const double& aRval)
+Complex Complex::operator*(const Complex& a_rval)
 {
-    Complex Result;
-    Result.Re = Re / aRval;
-    Result.Im = Im / aRval;
-    return Result;
+    Complex result;
+    result.re_ = re_ * a_rval.re_ - im_ * a_rval.im_;
+    result.im_ = re_ * a_rval.im_ + im_ * a_rval.re_;
+    return result;
 }
 
-Complex& Complex::operator+=(const Complex& arval)
+Complex Complex::operator*(const double& a_rval)
 {
-    Re += arval.Re;
-    Im += arval.Im;
+    Complex result;
+    result.re_ = re_ * a_rval;
+    result.im_ = im_ * a_rval;
+    return result;
+}
+
+Complex Complex::operator/(const double& a_rval)
+{
+    Complex result;
+    result.re_ = re_ / a_rval;
+    result.im_ = im_ / a_rval;
+    return result;
+}
+
+Complex& Complex::operator+=(const Complex& a_rval)
+{
+    re_ += a_rval.re_;
+    im_ += a_rval.im_;
     return *this;
 }
 
-Complex& Complex::operator-=(const Complex& aRval)
+Complex& Complex::operator-=(const Complex& a_rval)
 {
-    Re -= aRval.Re;
-    Im -= aRval.Im;
+    re_ -= a_rval.re_;
+    im_ -= a_rval.im_;
     return *this;
 }
 
-Complex& Complex::operator*=(const Complex& aRval)
+Complex& Complex::operator*=(const Complex& a_rval)
 {
-    double tmpRe = Re;
-    Re = Re * aRval.Re - Im * aRval.Im;
-    Im = Im * aRval.Re + tmpRe * aRval.Im;
+    double tmp_re = re_;
+    re_ = re_ * a_rval.re_ - im_ * a_rval.im_;
+    im_ = im_ * a_rval.re_ + tmp_re * a_rval.im_;
     return *this;
 }
 
-Complex& Complex::operator+=(const double& aRval)
+Complex& Complex::operator+=(const double& a_rval)
 {
-    Re += aRval;
+    re_ += a_rval;
     return *this;
 }
 
-Complex& Complex::operator-=(const double& aRval)
+Complex& Complex::operator-=(const double& a_rval)
 {
-    Re -= aRval;
+    re_ -= a_rval;
     return *this;
 }
 
-Complex& Complex::operator*=(const double& aRval)
+Complex& Complex::operator*=(const double& a_rval)
 {
-    Re *= aRval;
-    Im *= aRval;
+    re_ *= a_rval;
+    im_ *= a_rval;
     return *this;
 }
 
-Complex& Complex::operator/=(const double& aRval)
+Complex& Complex::operator/=(const double& a_rval)
 {
-    Re /= aRval;
-    Im /= aRval;
+    re_ /= a_rval;
+    im_ /= a_rval;
     return *this;
 }
 
-Complex& Complex::operator=(const Complex& aRval)
+Complex& Complex::operator=(const Complex& a_rval)
 {
-    Re = aRval.Re;
-    Im = aRval.Im;
+    re_ = a_rval.re_;
+    im_ = a_rval.im_;
     return *this;
 }
 
-Complex& Complex::operator=(const double& aRval)
+Complex& Complex::operator=(const double& a_rval)
 {
-    Re = aRval;
-    Im = 0.0;
+    re_ = a_rval;
+    im_ = 0.0;
     return *this;
 }
 
 istream& operator>>(istream& stream, Complex& a)
 {
     char tmp[256];
-    stream >> a.Re >> a.Im >> tmp;
+    stream >> a.re_ >> a.im_ >> tmp;
     return stream;
 }
 
 ostream& operator<<(ostream& stream, Complex& a)
 {
-    stream << a.Re;
-    if (!(a.Im < 0))
+    stream << a.re_;
+    if (!(a.im_ < 0))
     {
         stream << '+';
     }
-    stream << a.Im << 'i';
+    stream << a.im_ << 'i';
     return stream;
 }
 
-Complex operator+(const double& aLval, const Complex& aRval)
+Complex operator+(const double& a_lval, const Complex& a_rval)
 {
-    Complex Result;
-    Result.Re = aLval + aRval.Re;
-    Result.Im = aRval.Im;
-    return Result;
+    Complex result;
+    result.re_ = a_lval + a_rval.re_;
+    result.im_ = a_rval.im_;
+    return result;
 }
 
-Complex operator-(const double& aLval, const Complex& aRval)
+Complex operator-(const double& a_lval, const Complex& a_rval)
 {
-    Complex Result;
-    Result.Re = aLval - aRval.Re;
-    Result.Im = -aRval.Im;
-    return Result;
+    Complex result;
+    result.re_ = a_lval - a_rval.re_;
+    result.im_ = -a_rval.im_;
+    return result;
 }
 
-Complex operator*(const double& aLval, const Complex& a)
+Complex operator*(const double& a_lval, const Complex& a)
 {
-    Complex r;
-    r.Re = aLval * a.Re;
-    r.Im = aLval * a.Im;
-    return r;
+    Complex result;
+    result.re_ = a_lval * a.re_;
+    result.im_ = a_lval * a.im_;
+    return result;
 }
