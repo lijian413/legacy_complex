@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include <cmath>
 #include "mycomplex.h"
 using namespace std;
@@ -154,8 +155,8 @@ Complex& Complex::operator=(const double& a_rval)
 
 istream& operator>>(istream& stream, Complex& a)
 {
-    char tmp[256];
-    stream >> a.re_ >> a.im_ >> tmp;
+    std::string tail;
+    stream >> a.re_ >> a.im_ >> tail;
     return stream;
 }
 
