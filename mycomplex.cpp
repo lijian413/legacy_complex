@@ -4,15 +4,13 @@
 using namespace std;
 
 Complex::Complex(double a_re, double a_im)
+    : re_(a_re), im_(a_im)
 {
-    re_ = a_re;
-    im_ = a_im;
 }
 
 Complex::Complex(const Complex& a_rval)
+    : re_(a_rval.re_), im_(a_rval.im_)
 {
-    re_ = a_rval.re_;
-    im_ = a_rval.im_;
 }
 
 Complex::~Complex()
@@ -27,17 +25,17 @@ void Complex::set(double a_re, double a_im)
     im_ = a_im;
 }
 
-Complex::operator double()
+Complex::operator double() const
 {
     return abs();
 }
 
-double Complex::abs()
+double Complex::abs() const
 {
     return sqrt(re_ * re_ + im_ * im_);
 }
 
-Complex Complex::operator+(const Complex& a_rval)
+Complex Complex::operator+(const Complex& a_rval) const
 {
     Complex result;
     result.re_ = re_ + a_rval.re_;
@@ -45,7 +43,7 @@ Complex Complex::operator+(const Complex& a_rval)
     return result;
 }
 
-Complex Complex::operator-(const Complex& a_rval)
+Complex Complex::operator-(const Complex& a_rval) const
 {
     Complex result;
     result.re_ = re_ - a_rval.re_;
@@ -53,7 +51,7 @@ Complex Complex::operator-(const Complex& a_rval)
     return result;
 }
 
-Complex Complex::operator+(const double& a_val)
+Complex Complex::operator+(const double& a_val) const
 {
     Complex result;
     result.re_ = re_ + a_val;
@@ -61,14 +59,14 @@ Complex Complex::operator+(const double& a_val)
     return result;
 }
 
-Complex Complex::operator-(const double& a_rval)
+Complex Complex::operator-(const double& a_rval) const
 {
     Complex result(*this);
     result.re_ = re_ - a_rval;
     return result;
 }
 
-Complex Complex::operator*(const Complex& a_rval)
+Complex Complex::operator*(const Complex& a_rval) const
 {
     Complex result;
     result.re_ = re_ * a_rval.re_ - im_ * a_rval.im_;
@@ -76,7 +74,7 @@ Complex Complex::operator*(const Complex& a_rval)
     return result;
 }
 
-Complex Complex::operator*(const double& a_rval)
+Complex Complex::operator*(const double& a_rval) const
 {
     Complex result;
     result.re_ = re_ * a_rval;
@@ -84,7 +82,7 @@ Complex Complex::operator*(const double& a_rval)
     return result;
 }
 
-Complex Complex::operator/(const double& a_rval)
+Complex Complex::operator/(const double& a_rval) const
 {
     Complex result;
     result.re_ = re_ / a_rval;
@@ -161,7 +159,7 @@ istream& operator>>(istream& stream, Complex& a)
     return stream;
 }
 
-ostream& operator<<(ostream& stream, Complex& a)
+ostream& operator<<(ostream& stream, const Complex& a)
 {
     stream << a.re_;
     if (!(a.im_ < 0))
