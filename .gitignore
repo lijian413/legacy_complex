@@ -1,6 +1,10 @@
-app
+﻿app
 *.exe
 *.txt
 check_const
 check_compare
 *.o
+
+# Doxygen
+docs/
+html/

@@ -58,7 +58,7 @@ Complex::operator double() const
 
 /**
  * @brief Вычисляет модуль числа.
- * @return @f$ \sqrt{re^2 + im^2} @f$.
+ * @return sqrt(re^2 + im^2).
  */
 double Complex::abs() const
 {
@@ -119,8 +119,7 @@ Complex Complex::operator-(const double& a_rval) const
 /**
  * @brief Умножение двух комплексных чисел.
  *
- * Используется формула @f$ (a_1+b_1i)(a_2+b_2i) = (a_1a_2-b_1b_2) +
- * (a_1b_2+b_1a_2)i @f$.
+ * Используется формула (a_1+b_1i)(a_2+b_2i) = (a_1a_2-b_1b_2) + * (a_1b_2+b_1a_2)i.
  *
  * @param[in] a_rval Второй множитель.
  * @return Произведение.

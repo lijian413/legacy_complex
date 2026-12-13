@@ -3,7 +3,7 @@
  * @brief Объявление класса Complex — комплексного числа с двойной точностью.
  *
  * Модуль предназначен для выполнения арифметических операций над
- * комплексными числами в декартовой форме @f$ z = a + bi @f$.
+ * комплексными числами в декартовой форме z = a + bi.
  * Класс используется в тестовой программе testcmp.cpp и в проверках
  * практической работы №6.
  *
@@ -18,7 +18,7 @@
 #include <iostream>
 
 /**
- * @brief Комплексное число @f$ a + bi @f$.
+ * @brief Комплексное число a + bi.
  *
  * Класс хранит вещественную и мнимую части в закрытых полях re_ и im_
  * и предоставляет набор арифметических операций, операций сравнения
@@ -69,14 +69,14 @@ public:
 
     /**
      * @brief Явное приведение к вещественному числу.
-     * @return Модуль комплексного числа @f$ \sqrt{a^2 + b^2} @f$.
+     * @return Модуль комплексного числа sqrt(a^2 + b^2).
      * @see abs
      */
     explicit operator double() const;
 
     /**
      * @brief Вычисляет модуль комплексного числа.
-     * @return Значение @f$ \sqrt{a^2 + b^2} @f$.
+     * @return Значение sqrt(a^2 + b^2).
      */
     double abs() const;
 
@@ -105,21 +105,21 @@ public:
     /**
      * @brief Сложение двух комплексных чисел.
      * @param[in] a_rval Второе слагаемое.
-     * @return Новое число @f$ (a_1+a_2) + (b_1+b_2)i @f$.
+     * @return Новое число (a_1+a_2) + (b_1+b_2)i.
      */
     Complex operator+(const Complex& a_rval) const;
 
     /**
      * @brief Вычитание двух комплексных чисел.
      * @param[in] a_rval Вычитаемое.
-     * @return Новое число @f$ (a_1-a_2) + (b_1-b_2)i @f$.
+     * @return Новое число (a_1-a_2) + (b_1-b_2)i.
      */
     Complex operator-(const Complex& a_rval) const;
 
     /**
      * @brief Сложение с вещественным числом.
      * @param[in] a_val Вещественное слагаемое.
-     * @return Новое число @f$ (a+x) + bi @f$.
+     * @return Новое число (a+x) + bi.
      */
     Complex operator+(const double& a_val) const;
 
@@ -127,7 +127,7 @@ public:
      * @brief Сложение вещественного числа и комплексного (x + z).
      * @param[in] a_lval Вещественное слагаемое.
      * @param[in] a_rval Комплексное слагаемое.
-     * @return Новое число @f$ (x+a) + bi @f$.
+     * @return Новое число (x+a) + bi.
      */
     friend Complex operator+(const double& a_lval,
                              const Complex& a_rval);
@@ -135,7 +135,7 @@ public:
     /**
      * @brief Вычитание вещественного числа из комплексного.
      * @param[in] a_val Вычитаемое.
-     * @return Новое число @f$ (a-x) + bi @f$.
+     * @return Новое число (a-x) + bi.
      */
     Complex operator-(const double& a_val) const;
 
@@ -143,7 +143,7 @@ public:
      * @brief Вычитание комплексного числа из вещественного (x - z).
      * @param[in] a_lval Уменьшаемое.
      * @param[in] a_rval Вычитаемое.
-     * @return Новое число @f$ (x-a) - bi @f$.
+     * @return Новое число (x-a) - bi.
      */
     friend Complex operator-(const double& a_lval,
                              const Complex& a_rval);
@@ -151,14 +151,14 @@ public:
     /**
      * @brief Умножение двух комплексных чисел.
      * @param[in] a_rval Второй множитель.
-     * @return Новое число @f$ (a_1a_2-b_1b_2) + (a_1b_2+b_1a_2)i @f$.
+     * @return Новое число (a_1a_2-b_1b_2) + (a_1b_2+b_1a_2)i.
      */
     Complex operator*(const Complex& a_rval) const;
 
     /**
      * @brief Умножение комплексного числа на вещественное.
      * @param[in] a_val Вещественный множитель.
-     * @return Новое число @f$ xa + xbi @f$.
+     * @return Новое число xa + xbi.
      */
     Complex operator*(const double& a_val) const;
 
@@ -166,7 +166,7 @@ public:
      * @brief Умножение вещественного числа на комплексное (x * z).
      * @param[in] a_lval Вещественный множитель.
      * @param[in] a_rval Комплексный множитель.
-     * @return Новое число @f$ xa + xbi @f$.
+     * @return Новое число xa + xbi.
      */
     friend Complex operator*(const double& a_lval,
                              const Complex& a_rval);
@@ -174,7 +174,7 @@ public:
     /**
      * @brief Деление комплексного числа на вещественное.
      * @param[in] a_val Делитель.
-     * @return Новое число @f$ \frac{a}{x} + \frac{b}{x}i @f$.
+     * @return Новое число (a)/(x) + (b)/(x)i.
      * @warning Деление на ноль не проверяется.
      */
     Complex operator/(const double& a_val) const;
